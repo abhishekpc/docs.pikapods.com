@@ -18,9 +18,8 @@ SilverBullet 3.0 always runs in multi-space mode. Accounts, spaces and access ar
 
 ### Updating From 2.x
 
-- The first time you open the pod after the update you will see a **migration wizard** instead of your notes. Sign in with your existing username and password (the `SB_USER` variable). If you never set one, the wizard asks for a setup code, which is printed in the pod logs.
-- If you never set a password, your space stays open to anyone with the URL after migrating. Change this in the Dashboard if you don't want that.
-- Your notes stay at the same address. Behind the scenes, your files move into a `spaces/notes` folder inside the data folder. If you use git sync or scripts that read the files directly, check the new location.
+- The first time you open the pod after the update you will see a **migration wizard** instead of your notes. Sign in with your existing username and password (the `SB_USER` variable).
+- Your notes stay at the same address. Behind the scenes, your files move into a `spaces/notes` folder inside the data folder. It is recommended to switch to the “native” git sync support you can configure via the web UI at a per-space level.
 
 ### After the Update
 
@@ -36,3 +35,7 @@ SilverBullet 3.0 always runs in multi-space mode. Accounts, spaces and access ar
 ### Memory
 
 3.0 adds full-text search, and an optional semantic search that uses extra memory. If your pod runs out of memory, leave semantic search off.
+
+Even when you enable the Runtime API together with the MCP, it spins up headless Chrome instances that will take up ~300+MB of RAM each. 
+
+Keep notes of these things when you enable these new AI features.
