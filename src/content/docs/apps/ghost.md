@@ -109,6 +109,30 @@ If you wish to keep 2FA enabled, you must set up [Transactional Emails](#transac
 
 For more information about Ghost's 2FA feature, see the [official changelog](https://ghost.org/changelog/2fa/).
 
+## Stuck After an Update (Migration Lock)
+
+If your Ghost site shows the "Pod is Loading" page after an update and the pod's logs (*More > Show Logs*) show `Migration lock was never released`, the update was interrupted.
+
+Before updating, Ghost saves a full JSON backup of your content and only then migrates the database. On larger blogs, building this backup can use more memory than the pod has, so Ghost stops partway through. This doesn't damage your content, but it leaves a migration lock set in the database. Every later start refuses to continue because of that lock. If Ghost stopped during the backup step, your content is safe, since the database hadn't been changed yet.
+
+To recover:
+
+1. Give the pod more memory under *⚙️ Edit Pod Settings* > *Resources*. For blogs with many posts or a long post history, 2 GB is a good starting point. Resizing alone isn't enough, because the lock stays set.
+2. Click *Report Issue* on your pod card in the dashboard and ask us to release the migration lock. We'll check that the database migration hadn't started yet, release the lock and watch Ghost finish the update.
+
+After a successful update, Ghost leaves its backup file in `content/data/` (named like `yourblog.ghost.<date>.json`). These files can be large. Once your site works again, you can download or delete them via [SFTP](/manage/files) to free up storage.
+
+To avoid this in the future:
+
+- **Keep enough memory.** The memory needed for the pre-update backup grows with your content. If your pod often runs near its memory limit, resize it before the next update.
+- **Turn off the pre-update backup (at your own risk).** Under *⚙️ Edit Pod Settings* > *Env Vars*, set `disableJSBackups` to `true`. Ghost then skips the JSON backup, so updates use less memory and storage.
+
+  The trade-off: if an update fails while it is changing your database, there is no copy from right before the update. The newest copy is then your last pod backup, and anything written since may be lost. If you turn this off, export your content from Ghost Admin under _Settings > Import/Export_ before each update, and consider setting the option back to `false` once your pod has enough memory.
+
+  :::caution
+  Only disable the pre-update backup if you have [pod backups](/manage/backup) set up. Without them, a failed update can leave you with no copy of your content to restore.
+  :::
+
 ## Reset Password
 
 If you can't log in and password reset emails aren't working, you can reset your Ghost admin password directly in the pod's database:
