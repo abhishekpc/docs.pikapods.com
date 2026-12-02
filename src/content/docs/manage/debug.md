@@ -1,6 +1,6 @@
 ---
 title: Troubleshooting a Pod
-description: Troubleshoot and debug your pod. Identify common symptoms, check logs, isolate configuration issues, or restart a pod to get it working again.
+description: Troubleshoot and debug your pod. Identify common symptoms, check logs, run shell commands, isolate configuration issues, or restart a pod to get it working again.
 sidebar:
   label: Troubleshooting
   order: 5
@@ -25,7 +25,7 @@ If your pod won't load, shows an error, or feels slow, use the symptom table bel
 Before changing settings or restarting, check the pod card on your **My Pods** dashboard:
 
 - **Paused pod**: If the pod is paused, resume it via *More > Resume Pod*.
-- **Full storage**: Check the disk usage bar on the pod card. Full storage can prevent apps from starting or cause 500 errors. Free up space via [SFTP](/manage/files) or increase storage under *⚙️ Edit Pod Settings* > *Resources*. Note that storing very large numbers of tiny files can also hit file-count limits even when disk space appears available.
+- **Full storage**: Check the disk usage bar on the pod card. Full storage can prevent apps from starting or cause 500 errors. Find out what is using the space with `du -sh /data/*` in the [Shell](/manage/shell), free up space via [SFTP](/manage/files), or increase storage under *⚙️ Edit Pod Settings* > *Resources*. Note that storing very large numbers of tiny files can also hit file-count limits even when disk space appears available.
 - **Not enough memory or CPU**: Larger apps or heavy tasks (like photo indexing or large imports) can cause slowness or crashes if memory or CPU is maxed out. Increase resources under *⚙️ Edit Pod Settings* > *Resources*.
 
 ### Check Logs
@@ -36,15 +36,9 @@ In most cases, the exact error is in the pod logs.
 Check the logs **before** restarting the pod, so the error message isn't pushed out of view by startup output.
 :::
 
-To view pod logs, click **View Logs** on your pod card, or follow these steps:
+To view pod logs, open *Troubleshooting > Logs* on your pod card.
 
-1. Navigate to your pod card.
-2. Click the **More** button at the bottom right of the pod card.
-3. Select **Show Logs** from the menu.
-
-<img src="/img/pod-show-logs.png" alt="Show Logs option in the pod More menu" width="60%" />
-
-Some apps also write detailed errors to log files in persistent storage rather than standard pod logs (for example, Nextcloud's `/data/nextcloud.log` or BookStack's `config/log/nginx/error.log`). You can read those via [SFTP](/manage/files).
+Some apps also write detailed errors to log files in persistent storage rather than standard pod logs (for example, Nextcloud's `/data/nextcloud.log` or BookStack's `config/log/nginx/error.log`). You can read those via [SFTP](/manage/files) or with `cat` in the [Shell](/manage/shell).
 
 Common clues to look for in logs:
 
@@ -52,6 +46,16 @@ Common clues to look for in logs:
 - **`No space left on device`**: Storage or file-count quota is full — free up files via [SFTP](/manage/files) or increase storage.
 - **Missing or invalid variable / config syntax error**: A typo in *Env Vars* or an edited config file — undo your last change.
 - **Database migration errors**: Can happen if a pod was paused for several weeks and skipped multiple versions — [contact support](#when-to-contact-support).
+
+### Inspect the Pod With Shell
+
+If the logs don't explain the problem, you can look inside the running pod via *Troubleshooting > Shell*. For example:
+
+- Run `df -h` or `du -sh /data/*` to see what is using storage.
+- Read a config file with `cat` to confirm that a change made over SFTP is in place.
+- Run `env` to check that your *Env Vars* reached the app.
+
+See [Run Shell Commands](/manage/shell) for details and limitations.
 
 ### Isolate the Cause
 
@@ -81,7 +85,8 @@ Click **Report Issue** on your pod card (or email [hello@pikapods.com](mailto:he
 
 - **What happened and when it started** (e.g. after an app update, an *Env Vars* change, or a long pause).
 - **The exact error message or HTTP status code** (e.g. `502`, `500`).
-- **Relevant lines from View Logs** (or a screenshot).
+- **Relevant lines from *Troubleshooting > Logs*** (or a screenshot).
+- **Any commands you ran in the [Shell](/manage/shell)** and their output.
 - **Whether the default `.pikapod.net` URL works** (if you use a custom domain).
 
 :::note

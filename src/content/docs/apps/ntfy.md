@@ -13,7 +13,7 @@ description: "Tips and fixes for running Ntfy on PikaPods: setting up users, sen
 admin:$2b$10$...:admin,alice:$2b$10$...:user
 ```
 
-You can't open a shell on your pod to hash passwords, so use the official [config generator](https://docs.ntfy.sh/config/#config-generator) — it turns a username and password into a paste-ready `username:hash:role` entry. Paste it into `NTFY_AUTH_USERS` under *⚙️ Edit Pod Settings* > *Env Vars*, deploy, then **Sign in** at the top-right of the web app.
+To hash passwords, use the official [config generator](https://docs.ntfy.sh/config/#config-generator) — it turns a username and password into a paste-ready `username:hash:role` entry. Paste it into `NTFY_AUTH_USERS` under *⚙️ Edit Pod Settings* > *Env Vars*, deploy, then **Sign in** at the top-right of the web app.
 
 **Coming from a self-hosted ntfy?** Define every account in `NTFY_AUTH_USERS`, not in `server.yml` — the variable always takes precedence, so an `auth-users` list in a config file is ignored. Copy each `username:hash:role` line from your old config straight into the comma-separated value above.
 

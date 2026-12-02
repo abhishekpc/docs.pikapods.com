@@ -14,8 +14,9 @@ Always match the exact labels used in the PikaPods web interface:
 
 - **Pod settings panel**: `*⚙️ Edit Pod Settings*` (not *Pod Settings* or *Edit Pod*).
 - **Pod settings tabs**: *Basics*, *Env Vars* (not `ENV VARS`), *Resources*, *Domain*, *Firewall*, *Files* (not *SFTP*), *Database*, *Backups*.
-- **Pod actions (`More` menu)**: `*More > Pause Pod*` / `*More > Resume Pod*` (not *Stop*/*Start* or *Pause*/*Resume*), `*More > Restart*` (not *Restart Pod*), `*More > Backup*`, `*More > Show Logs*`, `*More > Delete*`.
-- **Pod card links**: *View Logs*, *FAQ* (not *See FAQ*), *Report Issue*, *Open Pod*.
+- **Pod actions (`More` menu)**: `*More > Pause Pod*` / `*More > Resume Pod*` (not *Stop*/*Start* or *Pause*/*Resume*), `*More > Restart*` (not *Restart Pod*), `*More > Backup*`, `*More > Delete*`.
+- **Pod troubleshooting (`Troubleshooting` section)**: `*Troubleshooting > Logs*` (not *View Logs* or *Show Logs*), `*Troubleshooting > Shell*`.
+- **Pod card links**: *FAQ* (not *See FAQ*), *Report Issue*, *Open Pod*.
 - **Account tabs**: *Account > Usage & Limits* (contains *Account Limits*), *Account > Billing*, *Account > Settings* (contains *Remove Account*, URL `/account?tab=settings`).
 - **Firewall**: Refer to the built-in **Add My IP** button rather than third-party IP lookup sites.
 

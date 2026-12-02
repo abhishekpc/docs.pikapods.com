@@ -9,7 +9,7 @@ PocketBase is an open-source backend in a single file, with a realtime database,
 
 Starting with PocketBase version 0.23.x, the initial admin setup process has changed. To create your first superuser account, follow these steps:
 
-1. After creating your PocketBase pod, go to [Pod > More > Show Logs](/manage/debug#check-logs)
+1. After creating your PocketBase pod, go to [Troubleshooting > Logs](/manage/debug#check-logs) on your pod card
 2. Look for a line containing a URL that starts with `http://0.0.0.0:8090/_/#/pbinstal/` followed by a JWT token
 
    ![PocketBase setup token in logs](/img/pocketbase-token-logs.png)

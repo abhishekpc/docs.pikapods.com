@@ -6,7 +6,7 @@ sidebar:
   order: 0
 ---
 
-Every pod on PikaPods runs with sensible defaults out of the box, and you can adjust settings or access your data directly whenever you need to. Manage each pod from your **My Pods** dashboard using *⚙️ Edit Pod Settings* (for *Basics*, *Env Vars*, *Resources*, *Domain*, *Firewall*, *Files*, *Database*, and *Backups*) or the **More** menu (*More > Restart*, *More > Pause Pod*, *More > Resume Pod*, *More > Backup*, *More > Show Logs*, and *More > Delete*).
+Every pod on PikaPods runs with sensible defaults out of the box, and you can adjust settings or access your data directly whenever you need to. Manage each pod from your **My Pods** dashboard using *⚙️ Edit Pod Settings* (for *Basics*, *Env Vars*, *Resources*, *Domain*, *Firewall*, *Files*, *Database*, and *Backups*) the **Troubleshooting** section (*Troubleshooting > Logs* and *Troubleshooting > Shell*), or the **More** menu (*More > Restart*, *More > Pause Pod*, *More > Resume Pod*, *More > Backup*, and *More > Delete*).
 
 ## Domains and Access
 
@@ -21,7 +21,9 @@ Every pod on PikaPods runs with sensible defaults out of the box, and you can ad
 
 ## Troubleshooting
 
-If a pod won't load, shows an error, or feels slow, see [Troubleshooting a Pod](/manage/debug). It walks through common symptoms (such as HTTP 502/504 or 500 errors), checking logs via *View Logs* or *More > Show Logs*, restarting or pausing and resuming a pod, and what details to include when contacting support.
+If a pod won't load, shows an error, or feels slow, see [Troubleshooting a Pod](/manage/debug). It walks through common symptoms (such as HTTP 502/504 or 500 errors), checking logs via *Troubleshooting > Logs*, restarting or pausing and resuming a pod, and what details to include when contacting support.
+
+- **[Run Shell Commands](/manage/shell)**: Run simple commands inside a pod via *Troubleshooting > Shell* to check disk usage, read config files, or use an app's own command-line tools.
 
 ## More Resources
 

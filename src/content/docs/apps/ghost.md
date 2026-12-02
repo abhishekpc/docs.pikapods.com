@@ -111,7 +111,7 @@ For more information about Ghost's 2FA feature, see the [official changelog](htt
 
 ## Stuck After an Update (Migration Lock)
 
-If your Ghost site shows the "Pod is Loading" page after an update and the pod's logs (*More > Show Logs*) show `Migration lock was never released`, the update was interrupted.
+If your Ghost site shows the "Pod is Loading" page after an update and the pod's logs (*Troubleshooting > Logs*) show `Migration lock was never released`, the update was interrupted.
 
 Before updating, Ghost saves a full JSON backup of your content and only then migrates the database. On larger blogs, building this backup can use more memory than the pod has, so Ghost stops partway through. This doesn't damage your content, but it leaves a migration lock set in the database. Every later start refuses to continue because of that lock. If Ghost stopped during the backup step, your content is safe, since the database hadn't been changed yet.
 

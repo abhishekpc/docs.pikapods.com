@@ -55,7 +55,7 @@ FreeScout modules can be installed on PikaPods without CLI access in most cases.
 * Clear the cache via Manage > System > Tools > Clear Cache in the FreeScout UI
 * Restart the pod via *More > Restart*
 
-Do note that if a specific module requires running php artisan commands for database migrations, that is a limitation of our managed environment. We don't provide terminal/CLI access, and we're unable to run artisan commands on your behalf inside the container. Modules that only need file placement and cache clearing work fine, but modules requiring migration commands may not be compatible.
+If a module requires `php artisan` commands (for example, database migrations), you can run them yourself via *Troubleshooting > Shell* (see [Run Shell Commands](/manage/shell)). Take a [backup](/manage/backup) first. We can't run artisan commands on your behalf or support third-party modules.
 
 ## Migration Guide
 

@@ -42,6 +42,7 @@ export default defineConfig({
 						'manage/database',
 						'manage/backup',
 						'manage/debug',
+						'manage/shell',
 						'manage/firewall',
 					],
 				},

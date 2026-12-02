@@ -12,7 +12,7 @@ PikaPods hosts dozens of independent open-source apps built by third-party autho
 **We're always happy to help with:**
 - Your PikaPods account, billing, or limits
 - Offline pods, crashes, failed updates, or resource issues
-- Pod features like [custom domains](/manage/custom-domains), [SFTP](/manage/files), [database access](/manage/database), [backups](/manage/backup), and the [firewall](/manage/firewall)
+- Pod features like [custom domains](/manage/custom-domains), [SFTP](/manage/files), [database access](/manage/database), the [Shell](/manage/shell), [backups](/manage/backup), and the [firewall](/manage/firewall)
 - Exposing a [missing environment variable](#missing-environment-variables) or reviewing a new [SFTP folder mount](#editing-app-files-or-source-code)
 
 Click *Report Issue* on your pod card in the dashboard any time—we generally reply within a few hours on working days.
@@ -20,7 +20,7 @@ Click *Report Issue* on your pod card in the dashboard any time—we generally r
 **What we can't cover** is how to use an app's features, configure third-party plugins/themes, troubleshoot bugs inside the app itself, or do custom data migrations.
 
 :::tip[Not sure which side an issue is on?]
-Start with our [Troubleshooting](/manage/debug) guide. If *View Logs* points to a hosting or update problem—or you're still unsure—feel free to reach out and we'll check that your pod is healthy.
+Start with our [Troubleshooting](/manage/debug) guide. If *Troubleshooting > Logs* points to a hosting or update problem—or you're still unsure—feel free to reach out and we'll check that your pod is healthy.
 :::
 
 For help with the app itself, here are the best places to go, roughly in order:
@@ -28,7 +28,7 @@ For help with the app itself, here are the best places to go, roughly in order:
 ### 1. Quick Self-Help
 - **PikaPods App Help**: Many apps have an [App Help](/apps) page covering common setup steps and PikaPods-specific tips (also linked via *FAQ* on your pod card).
 - **Official documentation**: Follow the *Project Page* link for your app to read the upstream docs. When editing *⚙️ Edit Pod Settings* > *Env Vars*, you'll also find a direct link to the app's official settings documentation.
-- **Ask an AI assistant**: Paste the app name, what you're trying to do, and the relevant error lines from *View Logs* (or a screenshot) into an AI tool like ChatGPT or Claude to explain errors, check known issues, or suggest config fixes. Remove any passwords or API keys before pasting, and take a [backup](/manage/backup) before running any database changes it suggests.
+- **Ask an AI assistant**: Paste the app name, what you're trying to do, and the relevant error lines from *Troubleshooting > Logs* (or a screenshot) into an AI tool like ChatGPT or Claude to explain errors, check known issues, or suggest config fixes. Remove any passwords or API keys before pasting, and take a [backup](/manage/backup) before running any database changes it suggests.
 
 ### 2. Ask the App's Community & Maintainers
 - **Community forum or chat**: Most open-source apps have a Discord, Matrix room, forum, Reddit, or GitHub Discussions where other users share setups and workarounds. When asking, mention the app version, include the relevant log snippet, and note that you're running the official Docker image.
