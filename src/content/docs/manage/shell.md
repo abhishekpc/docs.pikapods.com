@@ -42,6 +42,7 @@ Folder names differ between apps. Use the same paths you see over [SFTP](/manage
 ## Things to Know
 
 - **Simple commands only**: The Shell is meant for short, non-interactive commands. Editors (like `vi` or `nano`), commands that ask for input, and long-running jobs won't work.
+- **Time limit**: Commands are currently limited to about 15 seconds of run time. Longer commands are supported via other methods.
 - **Available tools depend on the app**: Each app runs in its own container image, built by the app's authors. Minimal images may lack common tools like `curl`, `less` or even `bash`.
 - **Changes outside volumes don't persist**: Only files in your pod's persistent volumes (the ones you see over SFTP) survive restarts and updates. Anything else is reset. See [Editing App Files or Source Code](/faq/apps#editing-app-files-or-source-code).
 
