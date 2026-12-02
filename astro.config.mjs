@@ -66,6 +66,7 @@ export default defineConfig({
 						'tutorials/monitoring/uptime-kuma-1-setup',
 					],
 				},
+				'mcp',
 				{
 					label: 'FAQ',
 					items: ['faq/account', 'faq/apps', 'faq/technical'],
