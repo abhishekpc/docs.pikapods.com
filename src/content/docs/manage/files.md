@@ -10,21 +10,22 @@ Most apps keep the files you add in permanent storage, called *volumes*. Volumes
 
 ## Accessing Pod Files Using SFTP
 
-SFTP is a way to securely transfer files between your computer and a server. It's similar to FTP, but uses encryption. To access your pod's files, first enable SFTP in the pod's settings on the *⚙️ Edit Pod Settings* > *Files* tab. This will display the hostname, username and password to use.
-
-Then use any SFTP client to connect to the displayed hostname. Some popular SFTP clients:
-
-- [WinSCP](https://winscp.net/eng/index.php): free, Windows
-- [Cyberduck](https://cyberduck.io/): free, macOS
-- [Rclone](https://rclone.org/sftp/): free, Unix command line, good for larger transfers
-- [OpenSSH SFTP](https://man.openbsd.org/sftp): free, Unix command line, included with OpenSSH
-
-To connect to a pod, you need the following details, which will be displayed in the *Files* tab under *⚙️ Edit Pod Settings*:
+SFTP is a way to securely transfer files between your computer and a server. It's similar to FTP, but uses encryption. To access your pod's files, first enable SFTP in the pod's settings on the *⚙️ Edit Pod Settings* > *Files* tab (1) and turn on "Enable SFTP Access" (2). This will display the details you need to connect:
 
 - Hostname: This is the `.pikapod.net` domain of your pod. E.g. `eager-beaver.pikapod.net`
 - Port: This is always 22, which is the default port for SFTP
 - Username: Usually something like `p9999`
 - Password: A randomly generated password
+
+<img class="screenshot" src="/manage/files/pikapods-enable-sftp-access.webp" alt="Files tab with the Enable SFTP Access switch turned on and the SFTP login details shown below it" width="1600" height="636" loading="lazy" />
+
+Then use any SFTP client to connect to the displayed hostname. Some popular SFTP clients:
+
+- [FileZilla](https://filezilla-project.org/): free, Windows, macOS, Linux
+- [WinSCP](https://winscp.net/eng/index.php): free, Windows
+- [Cyberduck](https://cyberduck.io/): free, macOS
+- [Rclone](https://rclone.org/sftp/): free, Unix command line, good for larger transfers
+- [OpenSSH SFTP](https://man.openbsd.org/sftp): free, Unix command line, included with OpenSSH
 
 The first time you connect, you may be prompted to verify the server signature. This lets you be certain you're connecting to the correct server in the future.
 
