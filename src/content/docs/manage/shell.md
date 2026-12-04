@@ -16,7 +16,12 @@ The Shell is already available to our most trusted users and will be available t
 
 1. Make sure the pod is running. Resume it first via *More > Resume Pod* if it's paused.
 2. On your pod card, open *Troubleshooting > Shell*.
-3. Enter a command and run it. The output is shown below the input.
+
+   <img class="screenshot" src="/manage/shell/pikapods-shell-1-open-from-pod-card.webp" alt="Pod card with the Shell link under Troubleshooting highlighted" width="1600" height="626" loading="lazy" />
+
+3. Enter a command and run it. The output is shown below the command.
+
+   <img class="screenshot" src="/manage/shell/pikapods-shell-2-run-commands.webp" alt="Shell window showing the output of the ls and ls -lh commands, with the ls -lh command highlighted" width="1600" height="510" loading="lazy" />
 
 Commands run inside the app's container, so they see the same files and environment as the app itself.
 

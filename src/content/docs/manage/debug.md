@@ -36,7 +36,13 @@ In most cases, the exact error is in the pod logs.
 Check the logs **before** restarting the pod, so the error message isn't pushed out of view by startup output.
 :::
 
-To view pod logs, open *Troubleshooting > Logs* on your pod card.
+To view pod logs, open *Troubleshooting > Logs* on your pod card (1).
+
+<img class="screenshot" src="/manage/debug/pikapods-logs-1-open-from-pod-card.webp" alt="Pod card with the Logs link under Troubleshooting highlighted" width="1600" height="626" loading="lazy" />
+
+The *Logs* window shows recent log lines from all of the pod's containers. Use the refresh button (2) to load the latest ones.
+
+<img class="screenshot" src="/manage/debug/pikapods-logs-2-view-logs.webp" alt="Logs window showing recent log lines, with the refresh button highlighted" width="1600" height="1116" loading="lazy" />
 
 Some apps also write detailed errors to log files in persistent storage rather than standard pod logs (for example, Nextcloud's `/data/nextcloud.log` or BookStack's `config/log/nginx/error.log`). You can read those via [SFTP](/manage/files) or with `cat` in the [Shell](/manage/shell).
 
