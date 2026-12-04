@@ -14,6 +14,7 @@ Setup tips and fixes for specific apps. You can also reach these pages via *FAQ*
 - [Calibre Web](/apps/calibre-web)
 - [Discourse](/apps/discourse)
 - [Etherpad](/apps/etherpad)
+- [FCaptcha](/apps/fcaptcha)
 - [Fider](/apps/fider)
 - [Flarum](/apps/flarum)
 - [Forgejo](/apps/forgejo)
