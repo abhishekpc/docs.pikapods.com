@@ -18,7 +18,7 @@ There are three kinds of backups:
 
 If you keep critical data in your pod and require your own daily backup, then our incremental backups to external S3 storage are the best solution. They can be triggered manually or daily at night and take **incremental, encrypted, deduplicated and compressed snapshots** using [Restic](https://restic.readthedocs.io/en/). This has the benefit that only changed files are copied and the backup doesn't need as much space. You can also provide your own S3-based storage, which moves the data to another company for extra redundancy.
 
-<img src="/manage/s3-screens.png" alt="PikaPods S3 backup settings overview" />
+<img class="screenshot" src="/manage/s3-screens.png" alt="PikaPods S3 backup settings overview" width="2356" height="1022" loading="lazy" />
 
 Follow the steps below to set up incremental backups:
 
@@ -38,7 +38,7 @@ With your bucket and key set up, you can add them in PikaPods under *⚙️ Edit
 
 For the endpoint, be sure to use the hostname **without** the bucket name prepended. Also don't enter `https://`. The [provider setup reference](#provider-setup-reference) lists the endpoint for each provider.
 
-<img src="/manage/s3-setup.png" alt="PikaPods S3 bucket setup form" width="400" />
+<img class="screenshot" src="/manage/s3-setup.png" alt="PikaPods S3 bucket setup form" width="400" height="275" loading="lazy" />
 
 After entering and verifying those settings, you can trigger your first backup via *More > Backup*, or enable **Enable daily automated backups** in *⚙️ Edit Pod Settings* > *Backups*. Daily automated backups briefly pause your pod each day between midnight and 6 AM in your time zone to ensure a consistent backup. Depending on the size of the pod's files and database, a backup can take several minutes. After a successful backup, the date and time will be shown in the pod's overview and in *⚙️ Edit Pod Settings* > *Backups*.
 
