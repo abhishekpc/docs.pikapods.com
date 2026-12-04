@@ -8,10 +8,6 @@ sidebar:
 
 Sometimes the quickest way to find out what's going on inside a pod is to look around from the inside. The Shell lets you run simple commands directly in your pod's app container, right from the dashboard.
 
-:::note[Rolling out]
-The Shell is already available to our most trusted users and will be available to all users shortly. Please share any feedback with [hello@pikapods.com](mailto:hello@pikapods.com).
-:::
-
 ## Opening the Shell
 
 1. Make sure the pod is running. Resume it first via *More > Resume Pod* if it's paused.
