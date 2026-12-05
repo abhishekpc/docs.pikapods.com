@@ -23,6 +23,10 @@ To use your own domain, you need to add a `CNAME` or `ALIAS` record and set your
 We will also apply for a free SSL certificate for each mapped domain. This ensures all data going to your pod is encrypted. It can take a few minutes before the pod is reachable from the new domain. You may see an error before this.
 :::
 
+:::caution
+Don't point an `A` record at your pod's IP address. It can change at any time. Always use a `CNAME`, also for root domains. Cloudflare supports this via CNAME flattening, other providers call it `ALIAS` or `ANAME`.
+:::
+
 Steps to use a custom domain:
 
 1. Open *⚙️ Edit Pod Settings* and then the *Domain* tab.
@@ -63,11 +67,11 @@ If you want to restrict your pod to only receive traffic from Cloudflare and blo
 
 **Web application firewall (WAF)**: If you use Cloudflare's proxy feature, it's possible that our monitoring will get blocked and we can no longer determine if your pod is available on its custom domain, and we can't renew the encryption certificate for your custom domain. In this case, please ensure you have an exception added for the path `/.well-known/*` in _Security > WAF_, as shown below.
 
-![Cloudflare WAF Exception](/manage/cloudflare-waf.png)
+<img class="screenshot" src="/manage/cloudflare-waf.png" alt="Cloudflare WAF custom rule list with a skip rule for the /.well-known/ path" width="1856" height="1044" loading="lazy" />
 
 When creating the skip rule for the path /.well-known/*, select *All managed rules* under *"WAF components to skip"*. This is the key one, as Cloudflare's managed rules are what could block the ACME certificate challenge requests we use to renew your SSL certificate.
 
-![Cloudflare WAF Rule](/manage/cloudflare-waf-rule.png)
+<img class="screenshot" src="/manage/cloudflare-waf-rule.png" alt="Cloudflare WAF skip rule form with All managed rules selected under WAF components to skip" width="1837" height="2048" loading="lazy" />
 
 You can also tick All remaining custom rules if you want to be safe, but it's only necessary if you have your own custom WAF rules that might also match that path.
 
