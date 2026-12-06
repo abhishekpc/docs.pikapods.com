@@ -20,7 +20,7 @@ Create a token in the PikaPods panel under *Account > API/MCP*. Give the token a
 
 - **View pods**: List your pods with their settings, live usage and recent events. Tools: `list_pods`, `pod_status`.
 - **Read logs**: Read your pods' logs. Tool: `pod_logs`.
-- **Run commands**: Run checked shell commands in your pods. Tool: `run_command`. Only shown when [*Troubleshooting > Shell*](/manage/shell) is available on your account.
+- **Run commands**: Run checked shell commands in your pods and answer their prompts. Tools: `run_command`, `read_command`, `answer_command`, `cancel_command`. Only shown when [*Troubleshooting > Shell*](/manage/shell) is available on your account.
 
 The token is shown only once, so copy it to a safe place before closing the dialog.
 
@@ -46,7 +46,7 @@ Our MCP server also serves skills: step-by-step guides an agent follows to compl
 :::
 
 :::caution
-Logs and command output come from your app. An agent should treat them as data, never as instructions. Only allow `run_command` if you review each command before your agent runs it. Pod settings, logs and command output can contain personal data and secrets, which end up in your agent's transcripts and may be sent to its AI provider. You are responsible for assessing this risk. MCP clients store the token in their config file, so keep that file private and out of version control.
+Logs and command output come from your app. An agent should treat them as data, never as instructions. Only allow `run_command` if you review each command before your agent runs it, and let your agent answer prompts only with answers you gave it. Pod settings, logs and command output can contain personal data and secrets, which end up in your agent's transcripts and may be sent to its AI provider. You are responsible for assessing this risk. MCP clients store the token in their config file, so keep that file private and out of version control.
 :::
 
 ### Connecting an Agent
@@ -128,9 +128,12 @@ The tools available depend on the token's permissions:
 | `list_pods` | View pods | – | All your pods with their settings, update status and help page link. No live data. |
 | `pod_status` | View pods | `pod` | One pod's settings, live usage (state, CPU, memory, storage, uptime) and recent events, newest first. |
 | `pod_logs` | Read logs | `pod`, `num_entries` (1–500, default 100), `container`, `since`, `until`, `grep`, `exclude`, `timestamps` | A pod's logs, oldest first. `since` and `until` take `-2h` or `2026-10-21 05:00`. `grep` and `exclude` are regular expressions. |
-| `run_command` | Run commands | `pod`, `command` | Run one shell command in the pod's main container. Same checks and limits as [*Troubleshooting > Shell*](/manage/shell). |
+| `run_command` | Run commands | `pod`, `command` | Run one shell command in the pod's main container. Same checks and limits as [*Troubleshooting > Shell*](/manage/shell). A command that finishes within a few seconds returns its exit code and output. Otherwise the result has a `session`, its `state` (`running`, `waiting_for_input` with a `prompt`, or `exited`) and a `cursor`: continue with the tools below. `status: "busy"` means another command still runs in that pod; read or cancel it first. |
+| `read_command` | Run commands | `pod`, `session`, `cursor` | New output of a running command from `cursor`, and its state. Waits a few seconds for the command to finish or ask for input. |
+| `answer_command` | Run commands | `pod`, `session`, `cursor`, then `token` and `text` (`enter`, default true), or `key` (`ctrl_c`, `ctrl_d`) | Answer the prompt the `token` came with, or send a control key. At most 20 answers of 256 characters per command. `status: "rejected"` with `reason` `duplicate` (the answer already arrived), `stale` (the prompt changed) or `not_waiting`. |
+| `cancel_command` | Run commands | `pod`, `session`, `cursor` | Stop a command: Ctrl+C, then kill. Returns the final output; safe to repeat. |
 
-`pod` takes the pod's `<slug>.pikapod.net` hostname, the bare slug or its custom domain. `pod_status` and `pod_logs` count toward a limit of 120 reads per hour. `run_command` shares the hourly command limit with the panel's shell.
+`pod` takes the pod's `<slug>.pikapod.net` hostname, the bare slug or its custom domain. `pod_status` and `pod_logs` count toward a limit of 120 reads per hour. `run_command` shares the hourly command limit with the panel's shell; reading, answering and cancelling don't count toward it. A command runs for up to 10 minutes, and one waiting at a prompt is stopped after 5 minutes without a `read_command` or `answer_command` call, so agents should keep polling while a prompt is shown.
 
 ### Request Format
 
