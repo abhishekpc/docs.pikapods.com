@@ -1,11 +1,33 @@
 ---
 title: Actual Budget
-description: "Tips and fixes for running Actual Budget on PikaPods: setting up OIDC sign-in with a custom domain."
+description: "Tips and fixes for running Actual Budget on PikaPods: resetting a forgotten password and setting up OIDC sign-in with a custom domain."
 ---
 
 Actual Budget is a local-first, open-source personal finance app for envelope-style budgeting, with optional sync across devices. Running [Actual Budget on PikaPods](https://www.pikapods.com/apps/actual)? These notes cover a few things worth knowing. For anything not covered here, see the [official Actual Budget docs](https://actualbudget.org/docs/).
 
 New to Actual Budget? Start with our [Actual Budget tutorial](/tutorials/finance/actual-1-basics).
+
+## Resetting a Forgotten Password
+
+If you've forgotten your Actual Budget server password, you can set a new one from your pod's [Shell](/manage/shell):
+
+1. Make sure the pod is running, then open *Troubleshooting > Shell* on your pod card.
+2. Run the app's password reset script:
+
+   ```sh
+   node /app/src/scripts/reset-password.js
+   ```
+
+3. When asked, type the new password in the answer field below the output and press Enter, then type it again to confirm. The password shows as `*` in the output.
+4. Wait for the `Password changed!` message, then log in to Actual Budget with the new password.
+
+<img class="screenshot" src="/img/actual-reset-password-shell.png" alt="Pod Shell showing the reset-password script asking for the new password twice and confirming Password changed" width="1373" height="363" loading="lazy" />
+
+Browsers and devices that are already logged in are signed out and need the new password. Your budget files are not affected.
+
+:::note
+This resets the server password only. If you also set an [end-to-end encryption](https://actualbudget.org/docs/getting-started/sync/#end-to-end-encryption) password for a budget file, that can't be recovered or reset this way.
+:::
 
 ## OIDC Authentication with Custom Domains
 
