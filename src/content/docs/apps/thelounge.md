@@ -1,39 +1,45 @@
 ---
 title: The Lounge
-description: "Tips and fixes for running The Lounge on PikaPods: managing users."
+description: "Tips and fixes for running The Lounge on PikaPods: adding users, resetting passwords and editing user configuration."
 ---
 
 The Lounge is a self-hosted web IRC client that stays connected, so you never miss a message. Once you have [deployed The Lounge on PikaPods](https://www.pikapods.com/apps/thelounge), here are a few common scenarios you might face. Refer to the [official The Lounge docs](https://thelounge.chat/docs) for complete documentation.
 
-## Managing Users
+## Managing Users From the Shell
 
-The Lounge stores user configurations as JSON files, accessible via [SFTP](/manage/files) at `/thelounge/users`.
+You can add users, reset passwords and manage accounts directly from your pod's [Shell](/manage/shell) without restarting the pod. Make sure the pod is running, then open *Troubleshooting > Shell* on your pod card.
 
-### Adding a User via JSON
+### Add a User
 
-To add a new user manually, you can create a new `.json` file in the users directory.
+```sh
+thelounge add <username>
+```
 
-1.  **Generate a Password Hash**:
-    The Lounge uses bcrypt for password hashing. You can generate a hash for your desired password using a 3rd party tool like [bcrypt-generator.com](https://bcrypt-generator.com/). Use a cost (rounds) of 11 if prompted.
+The command prompts you for a password and whether to save logs to disk. The new user is available immediately.
 
-2.  **Create the User File**:
-    Create a new file named `username.json` (replace `username` with your desired login name) in the users directory using [SFTP](/manage/files). Use the following template:
+### Reset a Password
 
-    ```json
-    {
-      "password": "YOUR_BCRYPT_HASH_HERE",
-      "log": false,
-      "sessions": {},
-      "clientSettings": {},
-      "networks": []
-    }
-    ```
+```sh
+thelounge reset <username>
+```
 
-3.  **Restart the Pod**:
-    For the new user file to be recognized, you must restart your pod from the PikaPods control panel.
+Enter the new password when prompted. The change takes effect immediately without restarting the pod.
+
+### List or Remove Users
+
+```sh
+thelounge list
+thelounge remove <username>
+```
+
+Removing a user disconnects them immediately, though any saved log files remain on disk.
 
 ### Editing User Configuration
 
-You can edit existing user settings by modifying their corresponding `.json` file via [SFTP](/manage/files). Most changes (except for the password, if updated via the UI) require a server restart to take effect.
+The Lounge stores user configurations as JSON files under `/thelounge/users`, accessible via [SFTP](/manage/files). To edit advanced settings for an existing user, modify their `<username>.json` file over SFTP and restart the pod via *More > Restart*.
 
-For more details, refer to the [official documentation](https://thelounge.chat/docs/users#editing-a-user-configuration-file).
+:::note
+Avoid running `thelounge edit <username>` in the Shell, as interactive text editors are blocked.
+:::
+
+For more details, refer to the [official user management documentation](https://thelounge.chat/docs/users).

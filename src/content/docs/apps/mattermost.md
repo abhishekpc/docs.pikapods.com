@@ -1,6 +1,6 @@
 ---
 title: Mattermost
-description: "Tips and fixes for running Mattermost on PikaPods: initial setup, sending emails, custom plugins and troubleshooting."
+description: "Tips and fixes for running Mattermost on PikaPods: initial setup, resetting passwords, disabling MFA, sending emails, custom plugins and troubleshooting."
 ---
 
 Mattermost is an open-source team collaboration and messaging platform, an alternative to Slack. Once you have [deployed Mattermost on PikaPods](https://www.pikapods.com/apps/mattermost), here are a few common scenarios you might face. For anything not covered here, see the [official Mattermost docs](https://docs.mattermost.com/).
@@ -19,6 +19,39 @@ After the pod is created, open it via _Open Pod_ and follow those steps to creat
 That's it! You should now be in your team's workspace. You can then go to the _System Console_ or add more teams via the menus in the top-left.
 
 **Also be sure to disable open registrations, if appropriate, by setting `MM_TEAMSETTINGS_ENABLEOPENSERVER` to `false` under *⚙️ Edit Pod Settings* > *Env Vars* in the PikaPods control panel.**
+
+## Reset Password and Manage Users From the Shell
+
+You can reset forgotten passwords, disable MFA and manage System Admins using Mattermost's `mmctl` CLI in your pod's [Shell](/manage/shell).
+
+To run `mmctl` with `--local` (without logging in first), enable Local Mode in *⚙️ Edit Pod Settings* > *Env Vars* by setting:
+
+```
+MM_SERVICESETTINGS_ENABLELOCALMODE=true
+```
+
+Save your pod settings so Mattermost restarts, then open *Troubleshooting > Shell* on your pod card.
+
+### Reset a Password
+
+```sh
+mmctl user change-password <username-or-email> --password '<new-password>' --local
+```
+
+### Disable MFA (2FA) for a User
+
+```sh
+mmctl user resetmfa <username-or-email> --local
+```
+
+### Create or Promote a System Admin
+
+```sh
+mmctl user create --email <email> --username <username> --password '<password>' --system-admin --local
+mmctl roles system_admin <username-or-email> --local
+```
+
+See the [official `mmctl` documentation](https://docs.mattermost.com/administration-guide/manage/mmctl-command-line-tool.html) for more commands.
 
 ## Sending Emails
 

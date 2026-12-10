@@ -1,6 +1,6 @@
 ---
 title: Nextcloud
-description: "Tips and fixes for running Nextcloud on PikaPods: update notifications, fixing update errors and broken custom apps from the Shell, PHP settings and maintenance mode."
+description: "Tips and fixes for running Nextcloud on PikaPods: resetting passwords, disabling 2FA, fixing update errors from the Shell, scanning SFTP files, PHP settings and maintenance mode."
 ---
 
 Nextcloud is a self-hosted collaboration platform for files, calendars, contacts, and more. Running [Nextcloud on PikaPods](https://www.pikapods.com/apps/nextcloud)? These notes cover a few things worth knowing. For anything not covered here, see the [official Nextcloud docs](https://docs.nextcloud.com/).
@@ -61,6 +61,37 @@ Replace `<app-id>` with the app's ID, which is the name of its folder in `custom
 
 Once Nextcloud works again, you can check whether a newer version of the app supports your Nextcloud version and enable it again under *Apps* in Nextcloud, or with `./occ app:enable <app-id>`.
 
+## Reset Password and Unlock Access
+
+You can reset forgotten passwords, disable two-factor authentication (2FA) and clear brute-force lockouts using `occ` in your pod's [Shell](/manage/shell). Open *Troubleshooting > Shell* on your pod card and run the command you need:
+
+- **Reset a user or admin password** (prompts for the new password twice):
+
+  ```sh
+  ./occ user:resetpassword <username>
+  ```
+
+- **Disable 2FA for a locked-out user** — first check their active provider IDs (such as `totp`), then disable the provider:
+
+  ```sh
+  ./occ twofactorauth:state <username>
+  ./occ twofactorauth:disable <username> <provider_id>
+  ```
+
+- **Clear brute-force login throttling** for an IP address:
+
+  ```sh
+  ./occ security:bruteforce:reset <ip-address>
+  ```
+
+- **Create a new admin user** (prompts for a password):
+
+  ```sh
+  ./occ user:add --group="admin" <username>
+  ```
+
+See the [official Nextcloud password reset guide](https://docs.nextcloud.com/server/latest/admin_manual/configuration_user/reset_admin_password.html) and [`occ` command reference](https://docs.nextcloud.com/server/latest/admin_manual/configuration_server/occ_command.html) for more options.
+
 ## Adjust PHP Settings
 The default maximum upload size is set to 512 MB. You can increase this or adjust other PHP settings by editing the `uploads.ini` file using [SFTP](/manage/files#accessing-pod-files-using-sftp). If you increase this value, you may also need to increase the pod's memory allocation. Settings in this file are applied after restarting the pod or changing its resources. The most common settings:
 
@@ -71,9 +102,19 @@ See [here](https://www.php.net/manual/en/ini.core.php) for a detailed descriptio
 
 
 ## Scan for Added Files
-If you uploaded files over SFTP, Nextcloud may not show them right away. You can add the following setting to `config/config.php` via [SFTP](/manage/files) to ask it to look for new files on the file system. More on this [here](https://help.nextcloud.com/t/how-to-make-nextcloud-aware-of-added-files/10824/4) and [here](https://docs.nextcloud.com/server/26/admin_manual/configuration_server/config_sample_php_parameters.html).
+If you uploaded files over [SFTP](/manage/files), Nextcloud won't show them until it scans the filesystem. Run a scan from *Troubleshooting > Shell* ([Shell](/manage/shell)):
 
-`'filesystem_check_changes' => 1,`
+```sh
+./occ files:scan <username>
+```
+
+To scan all users, run `./occ files:scan --all` (or `./occ files:scan --unscanned --all` for only newly added files). For large pods, scanning a single user or a specific folder with `--path="/<username>/files/<folder>"` avoids hitting the 10-minute Shell timeout.
+
+If you prefer Nextcloud to check for external changes automatically, you can instead add the following setting to `config/config.php` via [SFTP](/manage/files) (see [this forum thread](https://help.nextcloud.com/t/how-to-make-nextcloud-aware-of-added-files/10824/4) and the [Nextcloud config docs](https://docs.nextcloud.com/server/latest/admin_manual/configuration_server/config_sample_php_parameters.html)):
+
+```php
+'filesystem_check_changes' => 1,
+```
 
 ## Maintenance Mode
 In rare cases an installation can stay in maintenance mode after an update. The quickest way to turn it off is from the [Shell](/manage/shell) with `./occ maintenance:mode --off`, and `./occ maintenance:mode --on` turns it on again. If it keeps switching back on, [rerun the upgrade](#rerun-the-upgrade-and-see-errors) to see what fails.

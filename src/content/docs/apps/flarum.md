@@ -1,15 +1,44 @@
 ---
 title: Flarum
-description: "Tips and fixes for running Flarum on PikaPods: installing extensions, sending emails and changing the admin user."
+description: "Tips and fixes for running Flarum on PikaPods: installing extensions, clearing cache, sending emails and changing the admin user."
 ---
 
 Flarum is a modern, extensible forum software with a clean, fast interface. Here are a few tips and fixes for [Flarum](https://www.pikapods.com/apps/flarum) pods hosted on PikaPods. For anything not covered here, see the [official Flarum docs](https://docs.flarum.org/).
 
 ## Installing Extensions
 
-You can manage extensions using the [Extension Manager](https://github.com/flarum/extension-manager) extension, which comes pre-installed with all Flarum pods on PikaPods. Navigate to *Administration > Features > Extension Manager* in your Flarum pod to enable and use it.
+The easiest way to install extensions and persist them across pod updates is from your pod's [Shell](/manage/shell). Open *Troubleshooting > Shell* on your pod card and run:
 
-To persist extensions during pod updates and edits, you also need to add the `vendor/package-name` in the file `/data/extensions/list`. This file can be accessed via [SFTP](/manage/files#accessing-pod-files-using-sftp). Be sure to have a new line at the end of the file. (We are [working](https://github.com/crazy-max/docker-flarum/issues/103) to get rid of this step.)
+```sh
+extension require <vendor/package-name>
+```
+
+To remove or list persisted extensions:
+
+```sh
+extension remove <vendor/package-name>
+extension list
+```
+
+These helper commands automatically update `/data/extensions/list` so your extensions survive restarts and updates. See the [docker-flarum extension docs](https://github.com/crazy-max/docker-flarum#manage-extensions) for details.
+
+You can also install extensions from the web UI via the pre-installed [Extension Manager](https://github.com/flarum/extension-manager) under *Administration > Features > Extension Manager*. If an extension installed through the UI isn't persisted automatically, add its `vendor/package-name` on a new line in `/data/extensions/list` via [SFTP](/manage/files#accessing-pod-files-using-sftp).
+
+## Troubleshooting From the Shell
+
+If your forum behaves unexpectedly after installing or updating an extension, open *Troubleshooting > Shell* ([Shell](/manage/shell)) and clear Flarum's cache:
+
+```sh
+php /opt/flarum/flarum cache:clear
+```
+
+Other helpful maintenance commands from the [official Flarum console docs](https://docs.flarum.org/console/):
+
+```sh
+php /opt/flarum/flarum assets:publish   # republish frontend assets
+php /opt/flarum/flarum migrate          # run pending database migrations
+php /opt/flarum/flarum info             # show Flarum, PHP and extension versions
+```
 
 
 ## Sending Emails

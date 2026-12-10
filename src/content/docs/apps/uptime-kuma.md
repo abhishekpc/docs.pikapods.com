@@ -27,9 +27,23 @@ PikaPods itself doesn't implement a local DNS cache, but provides popular public
 
 ## Reset Password
 
-To reset any user's password:
+The quickest way to reset a forgotten password (for both MySQL and SQLite pods) is from your pod's [Shell](/manage/shell):
 
-First, pause the pod (*More > Pause Pod*). Then generate a bcrypt hash for the temporary password you want to use.
+1. Make sure the pod is running, then open *Troubleshooting > Shell* on your pod card.
+2. Run:
+
+   ```sh
+   npm run reset-password
+   ```
+
+3. Enter the username and your new password when prompted.
+4. Restart the pod via *More > Restart* if needed, then log in with the new password.
+
+See the [official Uptime Kuma password reset guide](https://github.com/louislam/uptime-kuma/wiki/Reset-Password) for more details.
+
+### Manual Fallback (Database or SFTP)
+
+If you can't use the Shell command, pause the pod (*More > Pause Pod*) and generate a bcrypt hash for a temporary password:
 
 If you have `htpasswd` installed locally:
 

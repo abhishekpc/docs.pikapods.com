@@ -1,9 +1,42 @@
 ---
 title: Navidrome
-description: "Tips and fixes for running Navidrome on PikaPods: multiple libraries, advanced configuration and known issues."
+description: "Tips and fixes for running Navidrome on PikaPods: resetting passwords, multiple libraries, advanced configuration and known issues."
 ---
 
 Navidrome is a self-hosted music server and streamer that is compatible with Subsonic clients. Once you have [deployed Navidrome on PikaPods](https://www.pikapods.com/apps/navidrome), here are a few common scenarios you might face. Full documentation is in the [official Navidrome docs](https://www.navidrome.org/docs/).
+
+## Reset Password and Manage Users From the Shell
+
+Navidrome doesn't have a built-in "Forgot Password" page, so if you're locked out you can reset your password from your pod's [Shell](/manage/shell). Make sure the pod is running, then open *Troubleshooting > Shell* on your pod card.
+
+### Reset a Forgotten Password
+
+```sh
+/app/navidrome user edit --user <username> --set-password
+```
+
+Enter and confirm the new password when prompted.
+
+### List, Create or Promote Admin Users
+
+```sh
+/app/navidrome user list
+/app/navidrome user create --username <username> --admin
+/app/navidrome user edit --user <username> --set-admin
+```
+
+### Other Useful CLI Commands
+
+```sh
+/app/navidrome scan --full   # force a full library rescan
+/app/navidrome doctor        # check SQLite database integrity (read-only)
+```
+
+:::note
+Avoid running write commands (`user edit`, `user create`, `scan`) while a heavy library scan is already running, as SQLite may return a `database is locked` error.
+:::
+
+See the [official Navidrome CLI user docs](https://www.navidrome.org/docs/usage/admin/cli/user/) for more details.
 
 ## Multi-Library Setup
 

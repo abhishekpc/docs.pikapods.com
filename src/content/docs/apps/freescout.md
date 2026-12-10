@@ -7,15 +7,19 @@ FreeScout is a self-hosted help desk and shared mailbox, an open-source alternat
 
 ## Reset Password
 
-If you forgot your password and don't have the email feature set up, you can reset the password via the database. Steps:
+If you forgot your password and don't have email configured, the quickest way to regain access is to create a new admin user from your pod's [Shell](/manage/shell), then use it to reset your original account's password in the FreeScout UI:
 
-1. Enable [database access](/manage/database) for the pod.
-2. Log into the database from the PikaPods control panel
-3. Navigate to the _users_ table
-4. Ensure you see the _password_ field. It contains a `bcrypt`-encrypted password
-5. Generate a new `bcrypt` hash using your new password. E.g. on [this website](https://bcrypt-generator.com/).
-6. Enter the whole new hash in the _password_ field (Do NOT enter the cleartext password!)
-7. Save the changes in Adminer and confirm you can log in again.
+1. Make sure the pod is running, then open *Troubleshooting > Shell* on your pod card.
+2. Run:
+
+   ```sh
+   php artisan freescout:create-user
+   ```
+
+3. When prompted, enter `admin` for the role, followed by a first name, last name, email address and password.
+4. Log in to FreeScout with the new admin account and update the password for your original user under *Manage > Users*.
+
+See the [official FreeScout console commands docs](https://github.com/freescout-help-desk/freescout/wiki/Console-Commands) for optional flags.
 
 ## Cache Not Clearing After Changes
 
@@ -32,16 +36,22 @@ This will ensure that any changes you make, such as modifying profile photo size
 
 ## Clearing Module Cache
 
-If you've installed a broken module in FreeScout and need to remove it, you can clear the module cache by following these steps:
+The quickest way to clear the FreeScout cache from outside the web UI is via your pod's [Shell](/manage/shell):
 
-1. Enable SFTP access to your FreeScout pod via *⚙️ Edit Pod Settings* > *Files* and connect (see [Accessing Pod Files using SFTP](/manage/files#accessing-pod-files-using-sftp))
-2. Remove the broken module from `data/Modules/` directory if it's still there
+```sh
+php artisan freescout:clear-cache
+```
+
+If a broken module prevents FreeScout from booting at all:
+
+1. Enable SFTP access to your FreeScout pod via *⚙️ Edit Pod Settings* > *Files* and connect (see [Accessing Pod Files using SFTP](/manage/files#accessing-pod-files-using-sftp)).
+2. Remove the broken module from the `data/Modules/` directory.
 3. Delete all files in these directories:
    - `data/storage/framework/cache/data/*`
    - `data/storage/framework/views/*`
    - `data/storage/framework/sessions/*`
-4. Visit `https://your-pod.pikapod.net/tools.php` and enter your APP_KEY (found in `data/config/config.php`) to clear the cache
-5. Restart the pod
+4. Run `php artisan freescout:clear-cache` in *Troubleshooting > Shell* (or visit `https://your-pod.pikapod.net/tools.php` and enter your `APP_KEY` from `data/config/config.php`).
+5. Restart the pod via *More > Restart*.
 
 For more detailed information, see the [official FreeScout cache clearing documentation](https://github.com/freescout-help-desk/freescout/wiki/Clearing-the-Cache).
 
@@ -55,7 +65,7 @@ FreeScout modules can be installed on PikaPods without CLI access in most cases.
 * Clear the cache via Manage > System > Tools > Clear Cache in the FreeScout UI
 * Restart the pod via *More > Restart*
 
-If a module requires `php artisan` commands (for example, database migrations), you can run them yourself via *Troubleshooting > Shell* (see [Run Shell Commands](/manage/shell)). Take a [backup](/manage/backup) first. We can't run artisan commands on your behalf or support third-party modules.
+If a module requires `php artisan` commands (for example, `php artisan migrate` or `php artisan freescout:clear-cache`), you can run them yourself via *Troubleshooting > Shell* (see [Run Shell Commands](/manage/shell)). Take a [backup](/manage/backup) first. We can't run artisan commands on your behalf or support third-party modules.
 
 ## Migration Guide
 

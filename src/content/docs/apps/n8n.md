@@ -1,6 +1,6 @@
 ---
 title: n8n
-description: "Tips and fixes for running n8n on PikaPods: resetting your password, pruning old executions and fixing high CPU usage."
+description: "Tips and fixes for running n8n on PikaPods: resetting your password, disabling 2FA, pruning old executions and fixing high CPU usage."
 ---
 
 n8n is a fair-code workflow automation platform that connects apps and services with a visual editor. This help page addresses common scenarios for users who have [deployed n8n on PikaPods](https://www.pikapods.com/apps/n8n). Anything else is covered in the [official n8n docs](https://docs.n8n.io/).
@@ -9,7 +9,26 @@ n8n is a fair-code workflow automation platform that connects apps and services 
 
 If SMTP is configured, use n8n's **Forgot password** option on the login page.
 
-If SMTP is not configured and you are locked out, you can reset the password through [database access](/manage/database). n8n stores user passwords as bcrypt hashes.
+### Reset via Pod Shell (Single-User Pods)
+
+If you are the only user on the pod and SMTP is not configured, you can reset user management back to its initial setup state from your pod's [Shell](/manage/shell):
+
+1. Open *Troubleshooting > Shell* on your pod card and run:
+
+   ```sh
+   n8n user-management:reset
+   ```
+
+2. Restart the pod via *More > Restart*.
+3. Open your n8n URL and create the owner account again.
+
+:::caution
+`n8n user-management:reset` deletes all **non-owner** user accounts and pending invites. Your workflows, credentials, owner API keys and owner MFA settings are preserved. If you have other users you need to keep, use the database method below instead.
+:::
+
+### Reset via Database Access (Multi-User Pods)
+
+If you need to reset a single user's password without removing other accounts, you can update it through [database access](/manage/database). n8n stores user passwords as bcrypt hashes.
 
 1. Generate a bcrypt hash for a temporary password.
 
@@ -33,7 +52,17 @@ WHERE "email" = 'you@example.com';
 
 5. Log in with the temporary password and change it immediately in n8n.
 
-For future password resets, configure SMTP for n8n. See our [email FAQ](/faq/technical#sending-emails) and the [official n8n user management docs](https://docs.n8n.io/hosting/configuration/user-management-self-hosted/).
+For future password resets, configure SMTP for n8n. See our [email FAQ](/faq/technical#sending-emails) and the [official n8n CLI docs](https://docs.n8n.io/deploy/configure/command-line/).
+
+## Disable Two-Factor Authentication (2FA)
+
+If a user is locked out after losing their authenticator app or recovery codes, disable MFA from *Troubleshooting > Shell* ([Shell](/manage/shell)):
+
+```sh
+n8n mfa:disable --email=you@example.com
+```
+
+Replace `you@example.com` with the user's email address.
 
 
 ## Prune Old Executions Automatically
@@ -84,7 +113,13 @@ error       138
 
 ### Resolve It
 
-Clear the stored executions, then restart your pod:
+If a runaway workflow is actively creating new executions, deactivate all workflows first from *Troubleshooting > Shell* ([Shell](/manage/shell)):
+
+```sh
+n8n unpublish:workflow --all
+```
+
+Then clear the stored executions in Adminer and restart your pod:
 
 ```sql
 TRUNCATE execution_entity RESTART IDENTITY CASCADE;

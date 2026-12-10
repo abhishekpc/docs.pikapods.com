@@ -1,9 +1,30 @@
 ---
 title: Calibre Web
-description: "Tips and fixes for running Calibre Web on PikaPods: uploading and reading books."
+description: "Tips and fixes for running Calibre Web on PikaPods: resetting passwords, uploading and reading books."
 ---
 
 Calibre Web is a web app for browsing, reading, and downloading e-books from a Calibre library. This help page addresses common scenarios for users who have [deployed Calibre Web on PikaPods](https://www.pikapods.com/apps/calibre-web). Refer to the [official Calibre Web docs](https://github.com/janeczku/calibre-web/wiki) for complete documentation.
+
+## Reset Password
+
+If you've forgotten your admin or user password, you can reset it from your pod's [Shell](/manage/shell):
+
+1. Make sure the pod is running, then open *Troubleshooting > Shell* on your pod card.
+2. Run:
+
+   ```sh
+   python3 /app/calibre-web/cps.py -p /config/app.db -s '<username>:<new-password>'
+   ```
+
+   Replace `<username>` (default admin is `admin`) and `<new-password>` with your values, keeping the single quotes if your password contains special characters.
+
+3. Wait for the `Password for user '<username>' changed` confirmation, then log in with the new password.
+
+:::note
+Always include `-p /config/app.db` so the command updates your pod's persistent database.
+:::
+
+See the [LinuxServer.io Calibre-Web docs](https://docs.linuxserver.io/images/docker-calibre-web/) for more details.
 
 ## Uploading Books
 

@@ -1,11 +1,45 @@
 ---
 title: PhotoPrism
-description: "Tips and fixes for running PhotoPrism on PikaPods: syncing from mobile apps, importing via WebDAV and upload size."
+description: "Tips and fixes for running PhotoPrism on PikaPods: resetting passwords, disabling 2FA, syncing from mobile apps, importing via WebDAV and upload size."
 ---
 
 PhotoPrism is an AI-powered, self-hosted photo management app for browsing, organizing, and sharing your library. This help page addresses common scenarios for users who have [deployed PhotoPrism on PikaPods](https://www.pikapods.com/apps/photoprism). Refer to the [official PhotoPrism docs](https://docs.photoprism.app/) for complete documentation.
 
 New to PhotoPrism? Start with our [PhotoPrism tutorial](/tutorials/photo/photoprism-1-basics).
+
+## Reset Password and Manage Users From the Shell
+
+If you've forgotten your PhotoPrism password or lost access to two-factor authentication (2FA), you can recover your account from your pod's [Shell](/manage/shell). Make sure the pod is running, then open *Troubleshooting > Shell* on your pod card.
+
+### Reset a Forgotten Password
+
+```sh
+photoprism passwd admin
+```
+
+Enter and confirm the new password when prompted. Replace `admin` with another username if needed (run `photoprism users ls` to list existing usernames).
+
+### Disable 2FA
+
+```sh
+photoprism users mod --disable-2fa admin
+```
+
+Place all flags before the username. Changes made from the CLI can take up to 15 minutes to take effect due to session caching — to apply them immediately (or clear stuck sessions), run:
+
+```sh
+photoprism auth reset --yes
+```
+
+### Create an Admin User
+
+```sh
+photoprism users add --role admin --superadmin <username>
+```
+
+You will be prompted to set a password for the new user.
+
+See the [official PhotoPrism user CLI docs](https://docs.photoprism.app/user-guide/users/cli/) and [2FA docs](https://docs.photoprism.app/user-guide/users/2fa/) for more commands.
 
 ## Sync from Mobile Apps
 
