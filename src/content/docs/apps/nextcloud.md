@@ -34,7 +34,7 @@ You can also inspect the raw log file at `/data/nextcloud.log` via [SFTP](/manag
 A common error is with custom apps. If you see an error related to files in `custom_apps` near the end of the log file, [disable the broken app](#disable-a-broken-custom-app) from the Shell. You can also use [SFTP](/manage/files#accessing-pod-files-using-sftp) to remove the affected app from the `custom_apps` folder.
 
 ## Fix Update Errors From the Shell
-Most Nextcloud errors after an update are caused by custom apps that no longer work with the new version. You can find and fix them with Nextcloud's own command-line tool, `occ`, in your pod's [Shell](/manage/shell). Make sure the pod is running, then open *Troubleshooting > Shell* on your pod card and run the commands below. They run directly inside the Nextcloud container, so you don't need `sudo` or a user switch.
+Most Nextcloud errors after an update are caused by custom apps that no longer work with the new version. You can find and fix them with Nextcloud's own command-line tool, `occ`, in your pod's [Shell](/manage/shell). Make sure the pod is running, then open *Troubleshooting > Shell* on your pod card and run the commands below. They run directly inside the Nextcloud container, so you don't need `sudo` or a user switch. For all available `occ` commands, see the [official Nextcloud `occ` command reference](https://docs.nextcloud.com/server/stable/admin_manual/occ_command.html#command-reference).
 
 :::caution
 Take a [backup](/manage/backup) before running commands that change your Nextcloud installation.
@@ -96,7 +96,7 @@ You can reset forgotten passwords, disable two-factor authentication (2FA) and c
   ./occ user:add --group="admin" <username>
   ```
 
-See the [official Nextcloud password reset guide](https://docs.nextcloud.com/server/latest/admin_manual/configuration_user/reset_admin_password.html) and [`occ` command reference](https://docs.nextcloud.com/server/latest/admin_manual/configuration_server/occ_command.html) for more options.
+See the [official Nextcloud password reset guide](https://docs.nextcloud.com/server/latest/admin_manual/configuration_user/reset_admin_password.html) and [`occ` command reference](https://docs.nextcloud.com/server/stable/admin_manual/occ_command.html#command-reference) for more options.
 
 ## Adjust PHP Settings
 The default maximum upload size is set to 512 MB. You can increase this or adjust other PHP settings by editing the `uploads.ini` file using [SFTP](/manage/files#accessing-pod-files-using-sftp). If you increase this value, you may also need to increase the pod's memory allocation. Settings in this file are applied after restarting the pod or changing its resources. The most common settings:
