@@ -69,7 +69,7 @@ export default defineConfig({
 				'mcp',
 				{
 					label: 'FAQ',
-					items: ['faq/account', 'faq/apps', 'faq/technical'],
+					items: ['faq/account', 'faq/apps', 'faq/app-developers', 'faq/technical'],
 				},
 				{ label: 'Contact Support', link: 'mailto:hello@pikapods.com' },
 			],

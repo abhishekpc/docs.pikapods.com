@@ -58,6 +58,8 @@ New apps are regularly being added. If your favorite app isn't available yet, yo
 - Have an official (or semi-official) Docker image available
 - Be actively developed and security issues are addressed
 
+Are you an app developer? See [For App Developers](/faq/app-developers) for requirements, revenue sharing and how to get your app added.
+
 
 ## Updating Apps
 
