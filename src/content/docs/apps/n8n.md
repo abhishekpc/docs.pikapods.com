@@ -11,7 +11,11 @@ If SMTP is configured, use n8n's **Forgot password** option on the login page.
 
 ### Reset via Pod Shell (Single-User Pods)
 
-If you are the only user on the pod and SMTP is not configured, you can reset user management back to its initial setup state from your pod's [Shell](/manage/shell):
+If you are the only user on the pod and SMTP is not configured, you can reset user management back to its initial setup state from your pod's [Shell](/manage/shell).
+
+:::caution
+`n8n user-management:reset` deletes all **non-owner** user accounts and pending invites. Your workflows, credentials, owner API keys and owner MFA settings are preserved. If you have other users you need to keep, use the database method below instead.
+:::
 
 1. Open *Troubleshooting > Shell* on your pod card and run:
 
@@ -21,10 +25,6 @@ If you are the only user on the pod and SMTP is not configured, you can reset us
 
 2. Restart the pod via *More > Restart*.
 3. Open your n8n URL and create the owner account again.
-
-:::caution
-`n8n user-management:reset` deletes all **non-owner** user accounts and pending invites. Your workflows, credentials, owner API keys and owner MFA settings are preserved. If you have other users you need to keep, use the database method below instead.
-:::
 
 ### Reset via Database Access (Multi-User Pods)
 
