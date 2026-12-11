@@ -125,13 +125,15 @@ After a successful update, Ghost leaves its backup file in `content/data/` (name
 To avoid this in the future:
 
 - **Keep enough memory.** The memory needed for the pre-update backup grows with your content. If your pod often runs near its memory limit, resize it before the next update.
-- **Turn off the pre-update backup (at your own risk).** Under *⚙️ Edit Pod Settings* > *Env Vars*, set `disableJSBackups` to `true`. Ghost then skips the JSON backup, so updates use less memory and storage.
-
-  The trade-off: if an update fails while it is changing your database, there is no copy from right before the update. The newest copy is then your last pod backup, and anything written since may be lost. If you turn this off, export your content from Ghost Admin under _Settings > Import/Export_ before each update, and consider setting the option back to `false` once your pod has enough memory.
+- **Turn off the pre-update backup (at your own risk).**
 
   :::caution
   Only disable the pre-update backup if you have [pod backups](/manage/backup) set up. Without them, a failed update can leave you with no copy of your content to restore.
   :::
+
+  Under *⚙️ Edit Pod Settings* > *Env Vars*, set `disableJSBackups` to `true`. Ghost then skips the JSON backup, so updates use less memory and storage.
+
+  The trade-off: if an update fails while it is changing your database, there is no copy from right before the update. The newest copy is then your last pod backup, and anything written since may be lost. If you turn this off, export your content from Ghost Admin under _Settings > Import/Export_ before each update, and consider setting the option back to `false` once your pod has enough memory.
 
 ## Reset Password
 
